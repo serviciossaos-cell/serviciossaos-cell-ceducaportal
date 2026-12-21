@@ -1,2 +1,1004 @@
-index.html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios Administrativos Orta &amp; Sifontes | Contabilidad, Administración y Área Legal</title>
+  <meta name="description" content="Servicios Administrativos Orta &amp; Sifontes (V-26.564.801-7). Enfoque principal en Contabilidad (estados financieros, flujo de efectivo, estructuras de costos), Administración operativa y Área Legal con el Abogado Félix Sifontes." />
+
+  <!-- Tipografías legibles y modernas: Plus Jakarta Sans (títulos) e Inter (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#06082E',
+              light: '#111654',
+              dark: '#03041A'
+            },
+            gold: {
+              DEFAULT: '#E6C84C',
+              light: '#F0D663',
+              dark: '#B89A1E',
+              soft: '#FDF9E7'
+            }
+          },
+          fontFamily: {
+            heading: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --color-navy: #06082E;
+      --color-white: #FFFFFF;
+      --color-gold: #E6C84C;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--color-navy);
+      background-color: var(--color-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .geo-pattern-dark {
+      background-color: #06082E;
+      background-image:
+        radial-gradient(circle at 90% 15%, rgba(230, 200, 76, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 10% 85%, rgba(230, 200, 76, 0.10) 0%, transparent 40%);
+    }
+
+    .geo-pattern-light {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(circle at 95% 10%, rgba(230, 200, 76, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 5% 90%, rgba(6, 8, 46, 0.04) 0%, transparent 40%);
+    }
+
+    .service-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -8px rgba(6, 8, 46, 0.16);
+      border-color: #E6C84C;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #06082E;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E6C84C;
+    }
+
+    @keyframes chatPopIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .chat-pop-in {
+      animation: chatPopIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-navy">
+
+  <!-- ==================== BARRA DE NAVEGACIÓN FIJA ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-navy/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logotipo Corporativo (Imagen original sin modificar, con respaldo si no está en la carpeta) -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none" aria-label="Inicio Servicios Administrativos Orta & Sifontes">
+          <div class="bg-white px-2.5 py-1.5 rounded-xl border border-navy/15 shadow-xs group-hover:border-gold transition-colors flex items-center justify-center">
+            <img
+              src="image_d16944.png"
+              alt="Logo oficial Servicios Administrativos Orta & Sifontes V-26.564.801-7"
+              class="h-11 w-auto object-contain"
+              onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+            />
+            <div id="header-logo-fallback" class="hidden leading-tight text-center px-1">
+              <span class="block font-heading text-base font-extrabold text-navy tracking-tight">C&amp;S</span>
+              <span class="block text-[9px] font-bold text-gold-dark tracking-wider">V-26.564.801-7</span>
+            </div>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-[11px] uppercase tracking-wider text-navy/80 font-medium">Servicios Administrativos</span>
+            <span class="block font-heading text-lg sm:text-xl text-navy font-bold tracking-tight">Orta &amp; Sifontes</span>
+            <span class="block text-[11px] font-semibold text-gold-dark tracking-wider">V-26.564.801-7</span>
+          </div>
+        </a>
+
+        <!-- Menú de Navegación Escritorio -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold">
+          <a href="#inicio" class="text-navy hover:text-gold-dark transition-colors">Inicio</a>
+          <a href="#servicios" class="text-navy hover:text-gold-dark transition-colors">Contabilidad y Servicios</a>
+          <a href="#entes" class="text-navy hover:text-gold-dark transition-colors">Pilares y Entes</a>
+          <a href="#cotizador" class="text-navy hover:text-gold-dark transition-colors">Cotizador Rápido</a>
+          <a href="#contacto" class="text-navy hover:text-gold-dark transition-colors">Contacto</a>
+        </nav>
+
+        <!-- Botón CTA Escritorio -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="https://wa.me/584248204840?text=Hola%20Orta%20%26%20Sifontes%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-sm border border-gold/60 transition-all">
+            <span>0424-8204840</span>
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-navy hover:bg-navy/5 focus:outline-none focus:ring-2 focus:ring-gold" aria-controls="mobile-menu" aria-expanded="false">
+          <span class="sr-only">Abrir menú principal</span>
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel Menú Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-navy/10 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#inicio" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-navy hover:bg-gold-soft font-medium">Inicio</a>
+      <a href="#servicios" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-navy hover:bg-gold-soft font-medium">Contabilidad y Servicios</a>
+      <a href="#entes" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-navy hover:bg-gold-soft font-medium">Pilares y Entes</a>
+      <a href="#cotizador" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-navy hover:bg-gold-soft font-medium">Cotizador Interactivo</a>
+      <a href="#contacto" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-navy hover:bg-gold-soft font-medium">Contacto</a>
+      <div class="pt-2">
+        <a href="https://wa.me/584248204840" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block text-center bg-navy text-white px-4 py-3 rounded-xl font-semibold border border-gold">
+          WhatsApp: 0424-8204840
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SECCIÓN HERO ==================== -->
+  <section id="inicio" class="geo-pattern-dark text-white relative overflow-hidden">
+    <div class="hidden md:block absolute -top-24 -right-24 w-96 h-96 border border-gold/25 rounded-3xl rotate-12 pointer-events-none"></div>
+    <div class="hidden md:block absolute -bottom-28 -left-28 w-80 h-80 border border-gold/20 rounded-3xl -rotate-12 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-gold text-navy px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide uppercase shadow-sm">
+            <span>Contabilidad Estratégica • Administración • Área Legal</span>
+          </div>
+
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+            Precisión Contable para Decidir, Orden Administrativo y Respaldo Legal
+          </h1>
+
+          <div class="w-24 h-1.5 bg-gold rounded-full"></div>
+
+          <p class="text-lg sm:text-xl text-white/90 leading-relaxed max-w-2xl font-normal">
+            En <strong class="text-gold-light font-semibold">Servicios Administrativos Orta &amp; Sifontes</strong> colocamos la <strong class="text-white font-semibold">contabilidad</strong> en el centro de tu empresa (estados financieros, flujo de efectivo y estructuras de costos), complementada por <strong class="text-white font-semibold">administración operativa</strong> y el <strong class="text-white font-semibold">área legal con el Abogado Félix Sifontes</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#servicios" class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-navy font-bold px-7 py-4 rounded-xl text-base shadow-lg transition-all">
+              <span>Ver Área Contable y Servicios</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#cotizador" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-gold/50 font-semibold px-7 py-4 rounded-xl text-base transition-all">
+              <span>Armar Solicitud de Trámites</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-xl">
+            <div>
+              <span class="block font-heading text-2xl sm:text-3xl text-gold font-extrabold">Pilar 1</span>
+              <span class="text-xs sm:text-sm text-white/80">Contabilidad Central</span>
+            </div>
+            <div>
+              <span class="block font-heading text-2xl sm:text-3xl text-gold font-extrabold">Pilar 2</span>
+              <span class="text-xs sm:text-sm text-white/80">Administración Operativa</span>
+            </div>
+            <div>
+              <span class="block font-heading text-2xl sm:text-3xl text-gold font-extrabold">Pilar 3</span>
+              <span class="text-xs sm:text-sm text-white/80">Legal • Félix Sifontes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Institucional de Identidad -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-navy rounded-3xl p-7 sm:p-9 shadow-2xl border-2 border-gold relative">
+            <div class="flex flex-col items-center text-center border-b border-navy/10 pb-6">
+              <img
+                src="image_d16944.png"
+                alt="Logotipo oficial Servicios Administrativos Orta & Sifontes"
+                class="w-full max-w-[260px] h-auto object-contain mb-3 rounded-xl"
+                onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').classList.remove('hidden');"
+              />
+              <div id="hero-logo-fallback" class="hidden flex-col items-center">
+                <span class="text-sm text-navy/80 tracking-wide font-medium">Servicios Administrativos</span>
+                <h2 class="font-heading text-2xl sm:text-3xl text-navy font-extrabold">Orta &amp; Sifontes</h2>
+                <div class="w-40 h-0.5 bg-gold my-1.5"></div>
+                <span class="text-sm font-bold text-navy tracking-widest">V-26.564.801-7</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-navy/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-navy/85">
+              <span>0424-8204840</span>
+              <span class="font-bold text-navy">@SERVICIOS.SAOS</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATÁLOGO DE SERVICIOS ==================== -->
+  <section id="servicios" class="geo-pattern-light py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+        <span class="inline-block bg-navy text-gold px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
+          Estructura en 3 Pilares • Venezuela
+        </span>
+        <h2 class="font-heading text-3xl sm:text-5xl text-navy font-extrabold">
+          Servicios Contables, Administrativos y Legales
+        </h2>
+        <div class="w-20 h-1.5 bg-gold mx-auto rounded-full"></div>
+        <p class="text-base sm:text-lg text-navy/80">
+          Filtra por pilar o busca un servicio específico. El núcleo de nuestra firma es la <strong class="text-navy">contabilidad financiera y de costos</strong>, respaldada por administración enfocada y asesoría legal con el <strong class="text-navy">Abogado Félix Sifontes</strong>.
+        </p>
+      </div>
+
+      <!-- Buscador y Filtros -->
+      <div class="bg-white border border-navy/15 rounded-2xl p-4 sm:p-6 shadow-sm mb-10 space-y-4">
+        <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+          <div class="relative flex-1">
+            <label for="service-search" class="sr-only">Buscar servicio o ente</label>
+            <input
+              type="text"
+              id="service-search"
+              placeholder="Buscar servicio o ente (ej. Estados Financieros, Costos, Nómina, Catastro, SACS)..."
+              class="w-full pl-11 pr-4 py-3 rounded-xl border border-navy/20 text-navy placeholder-navy/50 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/40 text-sm sm:text-base"
+            />
+            <svg class="w-5 h-5 text-navy/50 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+
+          <div class="text-sm text-navy/80 font-medium text-right shrink-0">
+            Mostrando <span id="services-count" class="font-bold text-navy">15</span> servicios
+          </div>
+        </div>
+
+        <div id="category-filters" class="flex flex-wrap gap-2 pt-1" role="tablist" aria-label="Filtrar servicios por pilar">
+          <button type="button" data-category="todos" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-navy text-white border border-navy transition-all">
+            Todos los Pilares
+          </button>
+          <button type="button" data-category="contabilidad" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-navy border border-navy/20 hover:border-gold transition-all">
+            1. Contabilidad (Principal)
+          </button>
+          <button type="button" data-category="administracion" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-navy border border-navy/20 hover:border-gold transition-all">
+            2. Administración
+          </button>
+          <button type="button" data-category="legal" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-navy border border-navy/20 hover:border-gold transition-all">
+            3. Área Legal (Félix Sifontes)
+          </button>
+        </div>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+      <div id="no-results" class="hidden text-center py-12 bg-white rounded-2xl border border-navy/15">
+        <p class="font-heading text-2xl text-navy mb-2">No encontramos trámites con ese término</p>
+        <p class="text-navy/70 mb-4">Intenta buscar con otra palabra clave o restablece los filtros.</p>
+        <button type="button" id="reset-filters-btn" class="bg-gold text-navy font-bold px-5 py-2.5 rounded-xl hover:bg-gold-light transition-colors">
+          Ver todos los servicios
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN DE PILARES Y ENTES ==================== -->
+  <section id="entes" class="geo-pattern-dark text-white py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <span class="inline-block bg-gold text-navy px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
+          Alcance Institucional y Legal
+        </span>
+        <h2 class="font-heading text-3xl sm:text-4xl text-white font-extrabold">
+          Entes y Respaldo por Especialidad
+        </h2>
+        <p class="text-white/85 text-base sm:text-lg">
+          Cumplimiento contable y tributario, gestión laboral/administrativa y tramitación legal-catastral coordinada con el <strong class="text-gold-light">Abogado Félix Sifontes</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="bg-white text-navy rounded-2xl p-4 text-center border-2 border-gold shadow-md flex flex-col justify-center items-center">
+          <span class="font-heading text-xl font-extrabold text-navy">MIN. TRABAJO</span>
+          <span class="text-xs text-navy/75 mt-1">Nómina y Aportes</span>
+        </div>
+        <div class="bg-white text-navy rounded-2xl p-4 text-center border-2 border-gold shadow-md flex flex-col justify-center items-center">
+          <span class="font-heading text-xl font-extrabold text-navy">IVSS / FAOV</span>
+          <span class="text-xs text-navy/75 mt-1">Parafiscales Nómina</span>
+        </div>
+        <div class="bg-white text-navy rounded-2xl p-4 text-center border-2 border-gold shadow-md flex flex-col justify-center items-center">
+          <span class="font-heading text-xl font-extrabold text-navy">CATASTRO</span>
+          <span class="text-xs text-navy/75 mt-1">Ficha Catastral</span>
+        </div>
+        <div class="bg-white text-navy rounded-2xl p-4 text-center border-2 border-gold shadow-md flex flex-col justify-center items-center">
+          <span class="font-heading text-xl font-extrabold text-navy">SAREN</span>
+          <span class="text-xs text-navy/75 mt-1">Registro Mercantil</span>
+        </div>
+        <div class="bg-white text-navy rounded-2xl p-4 text-center border-2 border-gold shadow-md flex flex-col justify-center items-center">
+          <span class="font-heading text-xl font-extrabold text-navy">SACS / BOMBEROS</span>
+          <span class="text-xs text-navy/75 mt-1">Permisología Legal</span>
+        </div>
+        <div class="bg-white text-navy rounded-2xl p-4 text-center border-2 border-gold shadow-md flex flex-col justify-center items-center">
+          <span class="font-heading text-xl font-extrabold text-navy">ALCALDÍAS</span>
+          <span class="text-xs text-navy/75 mt-1">Licencias y Usos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COTIZADOR RÁPIDO INTERACTIVO ==================== -->
+  <section id="cotizador" class="geo-pattern-light py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <span class="inline-block bg-gold text-navy px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
+          Asesoría Personalizada
+        </span>
+        <h2 class="font-heading text-3xl sm:text-5xl text-navy font-extrabold">
+          Cotizador Rápido de Trámites
+        </h2>
+        <div class="w-20 h-1.5 bg-gold mx-auto rounded-full"></div>
+        <p class="text-base sm:text-lg text-navy/80">
+          Selecciona los servicios que requiere tu empresa y envía tu solicitud por WhatsApp (<strong class="text-navy">0424-8204840</strong>) o copia el mensaje para Instagram DM (<strong class="text-navy">@SERVICIOS.SAOS</strong>).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <div class="lg:col-span-7 bg-white border border-navy/15 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="client-name" class="block text-sm font-bold text-navy mb-1.5">Nombre o Razón Social *</label>
+              <input type="text" id="client-name" placeholder="Ej. Inversiones del Oriente C.A." class="w-full px-4 py-2.5 rounded-xl border border-navy/20 text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/40" />
+            </div>
+            <div>
+              <label for="client-type" class="block text-sm font-bold text-navy mb-1.5">Tipo de Contribuyente</label>
+              <select id="client-type" class="w-full px-4 py-2.5 rounded-xl border border-navy/20 text-navy bg-white focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/40">
+                <option value="Firma Personal / Emprendedor">Firma Personal / Emprendedor</option>
+                <option value="Contribuyente Ordinario (C.A. / S.R.L.)">Contribuyente Ordinario (C.A. / S.R.L.)</option>
+                <option value="Contribuyente Especial">Contribuyente Especial</option>
+                <option value="Empresa por Constituir">Empresa por Constituir</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm font-bold text-navy">Marca las gestiones que necesitas:</span>
+              <button type="button" id="clear-selection-btn" class="text-xs font-semibold text-gold-dark hover:underline">Limpiar selección</button>
+            </div>
+            <div id="quote-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-96 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div>
+            <label for="client-notes" class="block text-sm font-bold text-navy mb-1.5">Observaciones adicionales (opcional)</label>
+            <textarea id="client-notes" rows="2" placeholder="Indica municipio, cantidad aproximada de trabajadores o urgencia del trámite..." class="w-full px-4 py-2.5 rounded-xl border border-navy/20 text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/40"></textarea>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-gold sticky top-24">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-5">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-gold font-bold">Resumen de Solicitud</span>
+              <h3 class="font-heading text-2xl text-white font-extrabold">Orta &amp; Sifontes</h3>
+            </div>
+            <span id="selected-badge" class="bg-gold text-navy font-bold text-xs px-3 py-1 rounded-full">0 seleccionados</span>
+          </div>
+
+          <div class="bg-navy-dark/80 rounded-2xl p-4 border border-white/10 mb-5">
+            <p class="text-xs text-gold font-semibold mb-2">Vista previa del mensaje:</p>
+            <pre id="quote-preview" class="whitespace-pre-wrap font-body text-sm text-white/90 leading-relaxed max-h-60 overflow-y-auto"></pre>
+          </div>
+
+          <div id="feedback-banner" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-gold text-navy text-sm font-bold text-center transition-all"></div>
+
+          <div class="space-y-3">
+            <button type="button" id="send-whatsapp-btn" class="w-full inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-navy font-extrabold px-5 py-3.5 rounded-xl text-sm sm:text-base shadow-md transition-all">
+              <span>Enviar Solicitud por WhatsApp (0424-8204840)</span>
+            </button>
+            <button type="button" id="copy-dm-btn" class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-gold/60 font-semibold px-5 py-3 rounded-xl text-sm transition-all">
+              <span>Copiar Mensaje para DM (@SERVICIOS.SAOS)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PIE DE PÁGINA ==================== -->
+  <footer id="contacto" class="geo-pattern-dark text-white pt-14 pb-8 border-t border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="font-heading text-2xl font-extrabold text-white">Orta &amp; Sifontes</span>
+            <span class="text-xs font-bold bg-gold text-navy px-2.5 py-0.5 rounded-md">V-26.564.801-7</span>
+          </div>
+          <p class="text-sm text-white/80 leading-relaxed">
+            Servicios Administrativos con enfoque principal en contabilidad, administración operativa y respaldo legal con el Abogado Félix Sifontes.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-heading text-xl text-gold font-bold">Pilares de Servicio</h4>
+          <ul class="space-y-2 text-sm text-white/85">
+            <li><a href="#servicios" class="hover:text-gold transition-colors">1. Contabilidad: Estados financieros, flujo de efectivo y costos</a></li>
+            <li><a href="#servicios" class="hover:text-gold transition-colors">2. Administración: Archivo digital, control interno, nómina y libros</a></li>
+            <li><a href="#servicios" class="hover:text-gold transition-colors">3. Área Legal (Ab. Félix Sifontes): Constitución, permisos y catastro</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-heading text-xl text-gold font-bold">Contacto Directo</h4>
+          <ul class="space-y-2.5 text-sm text-white/90">
+            <li class="flex flex-wrap items-center gap-2">
+              <span class="text-gold font-bold">Teléfono / WhatsApp:</span>
+              <a href="https://wa.me/584248204840" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">0424-8204840</a>
+              <button type="button" onclick="copyContactValue('0424-8204840', 'Teléfono copiado')" class="text-[11px] bg-white/10 hover:bg-gold hover:text-navy px-2 py-0.5 rounded-md transition-colors">Copiar</button>
+            </li>
+            <li class="flex flex-wrap items-center gap-2">
+              <span class="text-gold font-bold">Correo:</span>
+              <a href="mailto:servicios.saos@gmail.com" class="underline hover:text-gold">servicios.saos@gmail.com</a>
+              <button type="button" onclick="copyContactValue('servicios.saos@gmail.com', 'Correo copiado')" class="text-[11px] bg-white/10 hover:bg-gold hover:text-navy px-2 py-0.5 rounded-md transition-colors">Copiar</button>
+            </li>
+            <li class="flex flex-wrap items-center gap-2">
+              <span class="text-gold font-bold">Instagram:</span>
+              <a href="https://instagram.com/SERVICIOS.SAOS" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">@SERVICIOS.SAOS</a>
+              <button type="button" onclick="copyContactValue('@SERVICIOS.SAOS', 'Usuario copiado')" class="text-[11px] bg-white/10 hover:bg-gold hover:text-navy px-2 py-0.5 rounded-md transition-colors">Copiar</button>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-gold font-bold">Área Legal:</span>
+              <span>Abogado Félix Sifontes</span>
+            </li>
+          </ul>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <button type="button" id="share-site-btn" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-navy font-bold px-4 py-2 rounded-xl text-xs transition-colors">
+              <span>Copiar enlace para compartir</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
+        <p>© 2026 Servicios Administrativos Orta &amp; Sifontes (V-26.564.801-7). Todos los derechos reservados.</p>
+        <p class="text-center sm:text-right">
+          Código Abierto bajo <span class="text-gold font-semibold">Licencia MIT</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOT DE IA FLOTANTE (ARIA) ==================== -->
+  <div id="ai-assistant-root" class="fixed bottom-5 right-5 z-50">
+    <!-- Panel de Chat -->
+    <div id="ai-chat-panel" class="hidden chat-pop-in w-[calc(100vw-2.5rem)] sm:w-96 bg-white text-navy rounded-3xl shadow-2xl border-2 border-gold overflow-hidden mb-3">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between border-b border-gold/40">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gold text-navy font-extrabold flex items-center justify-center text-sm shrink-0">
+            IA
+          </div>
+          <div>
+            <h3 class="font-heading text-sm font-extrabold leading-tight">Aria • Asistente SAOS</h3>
+            <span class="text-[11px] text-gold-light">Contabilidad • Admin • Legal</span>
+          </div>
+        </div>
+        <button id="ai-close-btn" type="button" class="text-white/80 hover:text-gold p-1 rounded-lg transition-colors" aria-label="Cerrar asistente de IA">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-4 py-2.5 bg-gold-soft/70 border-b border-navy/10 flex flex-wrap gap-1.5">
+        <button type="button" data-ai-prompt="¿Qué incluye el área de Contabilidad?" class="ai-quick-btn text-[11px] font-semibold bg-white text-navy border border-navy/15 hover:border-gold px-2.5 py-1 rounded-full transition-colors">
+          Estados financieros y costos
+        </button>
+        <button type="button" data-ai-prompt="¿Qué ven en Administración?" class="ai-quick-btn text-[11px] font-semibold bg-white text-navy border border-navy/15 hover:border-gold px-2.5 py-1 rounded-full transition-colors">
+          Nómina y conciliaciones
+        </button>
+        <button type="button" data-ai-prompt="¿Qué trámites lleva el Abogado Félix Sifontes?" class="ai-quick-btn text-[11px] font-semibold bg-white text-navy border border-navy/15 hover:border-gold px-2.5 py-1 rounded-full transition-colors">
+          Legal y ficha catastral
+        </button>
+      </div>
+
+      <div id="ai-messages" class="p-4 space-y-3 h-72 overflow-y-auto bg-slate-50/70 text-sm">
+        <div class="bg-white border border-navy/10 rounded-2xl rounded-tl-sm p-3.5 text-navy shadow-xs leading-relaxed">
+          ¡Hola! Soy <strong>Aria</strong>, el asistente de IA de <strong>Orta &amp; Sifontes</strong>. Tengo toda la información de nuestros servicios de <strong>contabilidad</strong>, <strong>administración</strong> y <strong>área legal (Abogado Félix Sifontes)</strong> para responder tus dudas.
+        </div>
+      </div>
+
+      <form id="ai-chat-form" class="p-3 bg-white border-t border-navy/10 flex items-center gap-2">
+        <input
+          type="text"
+          id="ai-chat-input"
+          placeholder="Escribe tu pregunta..."
+          autocomplete="off"
+          class="flex-1 px-3.5 py-2.5 rounded-xl border border-navy/20 text-sm text-navy placeholder-navy/50 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/30"
+        />
+        <button
+          type="submit"
+          id="ai-send-btn"
+          class="bg-navy hover:bg-navy-light text-gold font-bold px-4 py-2.5 rounded-xl text-sm transition-colors shrink-0"
+        >
+          Enviar
+        </button>
+      </form>
+    </div>
+
+    <div class="flex justify-end">
+      <button
+        id="ai-toggle-btn"
+        type="button"
+        class="inline-flex items-center gap-2.5 bg-navy hover:bg-navy-light text-white font-bold px-5 py-3.5 rounded-2xl shadow-xl border-2 border-gold transition-all"
+        aria-expanded="false"
+        aria-controls="ai-chat-panel"
+      >
+        <span class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+        <span class="text-sm">Preguntar a Aria (IA)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    const SERVICES_DATA = [
+      // PILAR 1: CONTABILIDAD (ENFOQUE PRINCIPAL)
+      { id: 'cont-01', number: '01', priority: true, category: 'contabilidad', categoryLabel: 'Pilar 1 • Contabilidad', title: 'Estados Financieros (NIIF / VEN-NIF)', description: 'Elaboración y revisión de Balance General, Estado de Resultados, Cambios en el Patrimonio y Notas Revelatorias para gerencia, banca y auditoría.', tags: ['Estados Financieros', 'VEN-NIF', 'Balance'] },
+      { id: 'cont-02', number: '02', priority: true, category: 'contabilidad', categoryLabel: 'Pilar 1 • Contabilidad', title: 'Flujo de Efectivo y Proyecciones Financieras', description: 'Control de liquidez real, presupuesto de caja, proyección de cobros y pagos, y escenarios financieros para proteger la solvencia operativa.', tags: ['Flujo de Efectivo', 'Liquidez', 'Proyecciones'] },
+      { id: 'cont-03', number: '03', priority: true, category: 'contabilidad', categoryLabel: 'Pilar 1 • Contabilidad', title: 'Estructuras de Costos y Análisis de Márgenes', description: 'Diseño y cálculo de estructuras de costos directos e indirectos, punto de equilibrio, márgenes por línea y fijación técnica de precios.', tags: ['Estructuras de Costos', 'Márgenes', 'Precios'] },
+      { id: 'cont-04', number: '04', priority: true, category: 'contabilidad', categoryLabel: 'Pilar 1 • Contabilidad', title: 'Contabilidad Analítica y Costos por Centro/Producto', description: 'Asignación contable por unidad de negocio, sucursal, proyecto o producto para identificar rentabilidad real y fugas de recursos.', tags: ['Costos Analíticos', 'Rentabilidad', 'Centros'] },
+      { id: 'cont-05', number: '05', priority: true, category: 'contabilidad', categoryLabel: 'Pilar 1 • Contabilidad', title: 'Cierres Contables Mensuales y Anuales', description: 'Depuración de cuentas, provisiones, depreciaciones, valoración de inventarios y cierre fiscal-contable oportuno.', tags: ['Cierres Contables', 'Depreciación', 'Cierre Anual'] },
+      { id: 'cont-06', number: '06', priority: true, category: 'contabilidad', categoryLabel: 'Pilar 1 • Contabilidad', title: 'Declaraciones y Retenciones Tributarias (SENIAT)', description: 'Preparación, validación y declaración de IVA, ISLR, IGTF, retenciones TXT/XML y cumplimiento normativo contable-fiscal.', tags: ['SENIAT', 'IVA / ISLR', 'IGTF'] },
+
+      // PILAR 2: ADMINISTRACIÓN (ALCANCE ENFOCADO)
+      { id: 'adm-01', number: '07', priority: false, category: 'administracion', categoryLabel: 'Pilar 2 • Administración', title: 'Archivo Digital', description: 'Organización, indexación y respaldo documental digital de soportes contables, facturas, comprobantes, contratos y solvencias.', tags: ['Archivo Digital', 'Respaldo', 'Documentos'] },
+      { id: 'adm-02', number: '08', priority: false, category: 'administracion', categoryLabel: 'Pilar 2 • Administración', title: 'Acompañamiento y Asesoramiento Administrativo', description: 'Orientación continua a la gerencia para estandarizar procesos administrativos, reportes internos y toma de decisiones.', tags: ['Asesoramiento', 'Acompañamiento', 'Procesos'] },
+      { id: 'adm-03', number: '09', priority: false, category: 'administracion', categoryLabel: 'Pilar 2 • Administración', title: 'Control Interno', description: 'Segregación de funciones, políticas de autorización, arqueos, verificación de inventarios y prevención de errores o irregularidades.', tags: ['Control Interno', 'Segregación', 'Auditoría Operativa'] },
+      { id: 'adm-04', number: '10', priority: false, category: 'administracion', categoryLabel: 'Pilar 2 • Administración', title: 'Nómina y Gestión ante el Ministerio del Trabajo', description: 'Cálculo de nóminas, beneficios laborales, reportes ante el Ministerio del Trabajo y aportes/parafiscales asociados (IVSS, FAOV, INCES).', tags: ['Nómina', 'Min. Trabajo', 'Parafiscales'] },
+      { id: 'adm-05', number: '11', priority: false, category: 'administracion', categoryLabel: 'Pilar 2 • Administración', title: 'Libros de Compra y Venta', description: 'Registro, revisión y cuadre periódico de libros de compras y ventas alineados con los soportes fiscales y contables.', tags: ['Libros Compra/Venta', 'Soporte Fiscal', 'Cuadre'] },
+      { id: 'adm-06', number: '12', priority: false, category: 'administracion', categoryLabel: 'Pilar 2 • Administración', title: 'Conciliaciones Bancarias', description: 'Conciliación periódica de cuentas en bolívares y divisas, detección de partidas pendientes y depuración de cargos o abonos.', tags: ['Conciliaciones', 'Bancos', 'Partidas'] },
+
+      // PILAR 3: ÁREA LEGAL (ABOGADO FÉLIX SIFONTES)
+      { id: 'leg-01', number: '13', priority: false, category: 'legal', categoryLabel: 'Pilar 3 • Área Legal (Félix Sifontes)', title: 'Constitución de Empresas y Registro Mercantil', description: 'Redacción de documentos constitutivos, actas de asamblea, reformas estatutarias y tramitación mercantil con el Abogado Félix Sifontes.', tags: ['Félix Sifontes', 'Registro Mercantil', 'Constitución'] },
+      { id: 'leg-02', number: '14', priority: false, category: 'legal', categoryLabel: 'Pilar 3 • Área Legal (Félix Sifontes)', title: 'Permisología Municipal y Nacional', description: 'Gestión de Licencia de Actividades Económicas, SACS, Bomberos, Conformidad de Uso y registros nacionales para operar legalmente.', tags: ['Permisología', 'SACS / Bomberos', 'Alcaldía'] },
+      { id: 'leg-03', number: '15', priority: false, category: 'legal', categoryLabel: 'Pilar 3 • Área Legal (Félix Sifontes)', title: 'Actualización de Ficha Catastral y Trámites Afines', description: 'Actualización de ficha catastral, solvencias municipales, constancias de zonificación y trámites registrales complementarios.', tags: ['Ficha Catastral', 'Catastro', 'Trámites Legales'] }
+    ];
+
+    let currentCategory = 'todos';
+    let currentSearch = '';
+    const selectedServices = new Set();
+
+    const servicesGrid = document.getElementById('services-grid');
+    const servicesCount = document.getElementById('services-count');
+    const noResults = document.getElementById('no-results');
+    const searchInput = document.getElementById('service-search');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    const quoteCheckboxes = document.getElementById('quote-checkboxes');
+    const clientNameInput = document.getElementById('client-name');
+    const clientTypeSelect = document.getElementById('client-type');
+    const clientNotesInput = document.getElementById('client-notes');
+    const quotePreview = document.getElementById('quote-preview');
+    const selectedBadge = document.getElementById('selected-badge');
+    const clearSelectionBtn = document.getElementById('clear-selection-btn');
+    const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
+    const copyDmBtn = document.getElementById('copy-dm-btn');
+    const feedbackBanner = document.getElementById('feedback-banner');
+
+    function renderServices() {
+      const term = currentSearch.trim().toLowerCase();
+      const filtered = SERVICES_DATA.filter((item) => {
+        const matchesCat = currentCategory === 'todos' || item.category === currentCategory;
+        const matchesText =
+          !term ||
+          item.title.toLowerCase().includes(term) ||
+          item.description.toLowerCase().includes(term) ||
+          item.categoryLabel.toLowerCase().includes(term) ||
+          item.tags.some((t) => t.toLowerCase().includes(term));
+        return matchesCat && matchesText;
+      });
+
+      servicesCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        servicesGrid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+
+      noResults.classList.add('hidden');
+
+      servicesGrid.innerHTML = filtered.map((service) => {
+        const isSelected = selectedServices.has(service.id);
+        const isAccounting = service.category === 'contabilidad';
+        return `
+          <article class="service-card bg-white border-2 ${isSelected ? 'border-gold bg-gold-soft/40' : isAccounting ? 'border-navy/25' : 'border-navy/15'} rounded-2xl p-6 flex flex-col justify-between shadow-xs ${isAccounting ? 'ring-1 ring-gold/30' : ''}">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="w-9 h-9 rounded-full bg-gold text-navy font-bold flex items-center justify-center text-sm shrink-0">${service.number}</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-navy/80 bg-navy/5 px-3 py-1 rounded-full">${service.categoryLabel}</span>
+                ${isAccounting ? '<span class="text-[11px] font-bold uppercase tracking-wide bg-navy text-gold px-2.5 py-0.5 rounded-full">Enfoque Principal</span>' : ''}
+              </div>
+              <h3 class="font-heading text-xl text-navy font-bold mb-2">${service.title}</h3>
+              <p class="text-sm sm:text-base text-navy/80 leading-relaxed mb-4">${service.description}</p>
+            </div>
+            <div class="pt-4 border-t border-navy/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${service.tags.map((tag) => `<span class="text-[11px] font-semibold bg-navy text-white px-2.5 py-0.5 rounded-md">${tag}</span>`).join('')}
+              </div>
+              <button type="button" onclick="toggleServiceSelection('${service.id}')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition-all ${isSelected ? 'bg-navy text-gold border border-gold' : 'bg-gold/30 hover:bg-gold text-navy'}">
+                <span>${isSelected ? '✓ Agregado' : '+ Cotizar trámite'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderQuoteCheckboxes() {
+      quoteCheckboxes.innerHTML = SERVICES_DATA.map((service) => {
+        const checked = selectedServices.has(service.id) ? 'checked' : '';
+        return `
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-navy/15 hover:border-gold cursor-pointer transition-colors bg-white">
+            <input type="checkbox" value="${service.id}" ${checked} onchange="toggleServiceSelection('${service.id}')" class="mt-1 w-4 h-4 accent-[#06082E] rounded cursor-pointer" />
+            <span class="text-xs sm:text-sm text-navy leading-snug">
+              <strong class="block">${service.title}</strong>
+              <span class="text-[11px] text-navy/65">${service.categoryLabel}</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    window.toggleServiceSelection = function (serviceId) {
+      if (selectedServices.has(serviceId)) {
+        selectedServices.delete(serviceId);
+      } else {
+        selectedServices.add(serviceId);
+      }
+      renderServices();
+      renderQuoteCheckboxes();
+      updateQuotePreview();
+    };
+
+    function updateQuotePreview() {
+      const name = clientNameInput.value.trim();
+      const type = clientTypeSelect.value;
+      const notes = clientNotesInput.value.trim();
+
+      selectedBadge.textContent = `${selectedServices.size} seleccionado${selectedServices.size === 1 ? '' : 's'}`;
+
+      let message = `Hola equipo de *Servicios Administrativos Orta & Sifontes* (@SERVICIOS.SAOS), deseo solicitar asesoría y cotización:\n\n`;
+      if (name) message += `• *Empresa / Cliente:* ${name}\n`;
+      message += `• *Tipo de Contribuyente:* ${type}\n`;
+
+      if (selectedServices.size > 0) {
+        message += `\n*Servicios seleccionados (Contabilidad / Administración / Legal):*\n`;
+        SERVICES_DATA.forEach((srv) => {
+          if (selectedServices.has(srv.id)) {
+            message += `✅ ${srv.title} — ${srv.categoryLabel}\n`;
+          }
+        });
+      } else {
+        message += `\n• *Consulta:* Información sobre Contabilidad, Administración o Área Legal (Ab. Félix Sifontes).\n`;
+      }
+
+      if (notes) message += `\n*Observaciones:* ${notes}\n`;
+      message += `\nCorreo: servicios.saos@gmail.com | Tel: 0424-8204840\n¡Gracias!`;
+      quotePreview.textContent = message;
+    }
+
+    function showFeedback(text) {
+      feedbackBanner.textContent = text;
+      feedbackBanner.classList.remove('hidden');
+      setTimeout(() => feedbackBanner.classList.add('hidden'), 4000);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = text;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        showFeedback(successMsg);
+      } catch (err) {
+        showFeedback('No se pudo copiar automáticamente.');
+      }
+      document.body.removeChild(tempTextarea);
+    }
+
+    window.copyContactValue = function (value, msg) {
+      copyTextToClipboard(value, msg);
+    };
+
+    const shareSiteBtn = document.getElementById('share-site-btn');
+    if (shareSiteBtn) {
+      shareSiteBtn.addEventListener('click', async () => {
+        const shareUrl = window.location.href;
+        const shareTitle = 'Servicios Administrativos Orta & Sifontes';
+        const shareText = 'Conoce los servicios de Contabilidad, Administración y Área Legal de Orta & Sifontes:';
+
+        if (navigator.share && shareUrl.startsWith('http')) {
+          try {
+            await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+            showFeedback('Enlace compartido.');
+            return;
+          } catch (err) {}
+        }
+        copyTextToClipboard(shareUrl, '¡Enlace copiado! Ya puedes enviarlo a tus amigos.');
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-navy', 'text-white', 'border-navy');
+          b.classList.add('bg-white', 'text-navy', 'border-navy/20');
+        });
+        btn.classList.add('active', 'bg-navy', 'text-white', 'border-navy');
+        btn.classList.remove('bg-white', 'text-navy', 'border-navy/20');
+        currentCategory = btn.dataset.category;
+        renderServices();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderServices();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      currentCategory = 'todos';
+      currentSearch = '';
+      searchInput.value = '';
+      filterButtons.forEach((b, idx) => {
+        if (idx === 0) {
+          b.classList.add('active', 'bg-navy', 'text-white', 'border-navy');
+          b.classList.remove('bg-white', 'text-navy', 'border-navy/20');
+        } else {
+          b.classList.remove('active', 'bg-navy', 'text-white', 'border-navy');
+          b.classList.add('bg-white', 'text-navy', 'border-navy/20');
+        }
+      });
+      renderServices();
+    });
+
+    clientNameInput.addEventListener('input', updateQuotePreview);
+    clientTypeSelect.addEventListener('change', updateQuotePreview);
+    clientNotesInput.addEventListener('input', updateQuotePreview);
+
+    clearSelectionBtn.addEventListener('click', () => {
+      selectedServices.clear();
+      renderServices();
+      renderQuoteCheckboxes();
+      updateQuotePreview();
+    });
+
+    if (sendWhatsappBtn) {
+      sendWhatsappBtn.addEventListener('click', () => {
+        const encodedText = encodeURIComponent(quotePreview.textContent);
+        const whatsappUrl = `https://wa.me/584248204840?text=${encodedText}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        showFeedback('Abriendo WhatsApp (0424-8204840) con tu solicitud.');
+      });
+    }
+
+    if (copyDmBtn) {
+      copyDmBtn.addEventListener('click', () => {
+        copyTextToClipboard(quotePreview.textContent, '¡Texto copiado! Pégalo en el DM de @SERVICIOS.SAOS.');
+      });
+    }
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderServices();
+      renderQuoteCheckboxes();
+      updateQuotePreview();
+      initAiAssistant();
+    });
+
+    // ==================== LÓGICA DEL BOT DE IA ARIA ====================
+    function initAiAssistant() {
+      const toggleBtn = document.getElementById('ai-toggle-btn');
+      const closeBtn = document.getElementById('ai-close-btn');
+      const panel = document.getElementById('ai-chat-panel');
+      const form = document.getElementById('ai-chat-form');
+      const input = document.getElementById('ai-chat-input');
+      const messagesContainer = document.getElementById('ai-messages');
+      const sendBtn = document.getElementById('ai-send-btn');
+      const quickBtns = document.querySelectorAll('.ai-quick-btn');
+
+      if (!toggleBtn || !panel || !form || !input || !messagesContainer) return;
+
+      const fullKnowledgeContext = `
+Firma: Servicios Administrativos Orta & Sifontes (RIF V-26.564.801-7).
+Ubicación: Barcelona, Anzoátegui, Venezuela.
+Contacto oficial: WhatsApp / Teléfono 0424-8204840 (https://wa.me/584248204840), Correo servicios.saos@gmail.com, Instagram @SERVICIOS.SAOS.
+Catálogo completo de servicios:
+${SERVICES_DATA.map((s) => `- [${s.categoryLabel}] ${s.title} (${s.tags.join(', ')}): ${s.description}`).join('\n')}
+Entes y respaldo: Ministerio del Trabajo, IVSS / FAOV, Catastro (Ficha Catastral), SAREN (Registro Mercantil), SACS / Bomberos, Alcaldías.
+`.trim();
+
+      const systemInstruction = `Eres Aria, la asistente de inteligencia artificial de Servicios Administrativos Orta & Sifontes (RIF V-26.564.801-7) en Venezuela.
+Responde en español, de forma clara, amable, precisa y breve. Usa siempre la siguiente base de conocimiento oficial y, si algo requiere presupuesto exacto o revisión documental, invita a contactar por WhatsApp 0424-8204840, correo servicios.saos@gmail.com o DM a @SERVICIOS.SAOS.
+
+BASE DE CONOCIMIENTO:
+${fullKnowledgeContext}`;
+
+      function setPanelOpen(open) {
+        panel.classList.toggle('hidden', !open);
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        if (open) input.focus();
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        setPanelOpen(panel.classList.contains('hidden'));
+      });
+
+      closeBtn.addEventListener('click', () => setPanelOpen(false));
+
+      function appendMessage(text, sender) {
+        const bubble = document.createElement('div');
+        if (sender === 'user') {
+          bubble.className = 'bg-navy text-white rounded-2xl rounded-tr-sm p-3 ml-8 text-sm leading-relaxed shadow-xs';
+        } else {
+          bubble.className = 'bg-white border border-navy/10 text-navy rounded-2xl rounded-tl-sm p-3.5 mr-6 text-sm leading-relaxed shadow-xs whitespace-pre-line';
+        }
+        bubble.textContent = text;
+        messagesContainer.appendChild(bubble);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        return bubble;
+      }
+
+      function getLocalFallbackAnswer(query) {
+        const q = query.toLowerCase();
+        if (q.includes('quien') || q.includes('quién') || q.includes('nombre') || q.includes('aria')) {
+          return 'Soy Aria, la asistente de IA de Servicios Administrativos Orta & Sifontes (V-26.564.801-7). Puedo orientarte sobre Contabilidad, Administración y Área Legal.';
+        }
+        if (q.includes('contacto') || q.includes('telefono') || q.includes('teléfono') || q.includes('whatsapp') || q.includes('correo') || q.includes('instagram')) {
+          return 'Nuestros canales oficiales son:\n• WhatsApp / Teléfono: 0424-8204840\n• Correo: servicios.saos@gmail.com\n• Instagram: @SERVICIOS.SAOS';
+        }
+        if (q.includes('contab') || q.includes('estado') || q.includes('costo') || q.includes('flujo') || q.includes('seniat') || q.includes('cierre')) {
+          return 'En Contabilidad (enfoque principal) cubrimos: Estados Financieros (VEN-NIF), Flujo de Efectivo y Proyecciones, Estructuras de Costos y Márgenes, Contabilidad Analítica, Cierres Contables y Declaraciones/Retenciones SENIAT.\n\nContacto: 0424-8204840 | servicios.saos@gmail.com';
+        }
+        if (q.includes('admin') || q.includes('nomina') || q.includes('nómina') || q.includes('concilia') || q.includes('libro') || q.includes('archivo') || q.includes('control')) {
+          return 'En Administración cubrimos: Archivo Digital, Acompañamiento y Asesoramiento, Control Interno, Nómina y Gestión ante el Ministerio del Trabajo, Libros de Compra y Venta, y Conciliaciones Bancarias.';
+        }
+        if (q.includes('legal') || q.includes('felix') || q.includes('félix') || q.includes('catastr') || q.includes('permis') || q.includes('empresa') || q.includes('sacs') || q.includes('bombero')) {
+          return 'El Área Legal está a cargo del Abogado Félix Sifontes: Constitución de Empresas y Registro Mercantil, Permisología Municipal y Nacional (SACS, Bomberos, Alcaldías) y Actualización de Ficha Catastral.';
+        }
+        return 'Soy Aria. Puedo ayudarte con información sobre Contabilidad, Administración o Área Legal (Ab. Félix Sifontes). También puedes escribirnos al 0424-8204840, servicios.saos@gmail.com o @SERVICIOS.SAOS.';
+      }
+
+      async function askGeminiWithBackoff(promptText) {
+        const apiKey = '';
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          systemInstruction: { parts: [{ text: systemInstruction }] }
+        };
+
+        const delays = [1000, 2000, 4000];
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (reply) return reply.trim();
+            throw new Error('Empty response');
+          } catch (err) {
+            if (attempt === delays.length) {
+              return getLocalFallbackAnswer(promptText);
+            }
+            await new Promise((r) => setTimeout(r, delays[attempt]));
+          }
+        }
+      }
+
+      async function handleQuestion(question) {
+        const trimmed = question.trim();
+        if (!trimmed) return;
+
+        appendMessage(trimmed, 'user');
+        input.value = '';
+        sendBtn.disabled = true;
+
+        const typingBubble = appendMessage('Consultando...', 'bot');
+        const answer = await askGeminiWithBackoff(trimmed);
+        typingBubble.textContent = answer;
+        sendBtn.disabled = false;
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleQuestion(input.value);
+      });
+
+      quickBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setPanelOpen(true);
+          handleQuestion(btn.dataset.aiPrompt || '');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
 
